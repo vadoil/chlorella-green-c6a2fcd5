@@ -20,8 +20,8 @@ const ApplicationModal = ({ open, onOpenChange, defaultComment }: ApplicationMod
 
   // Sync defaultComment when prop changes
   React.useEffect(() => {
-    if (defaultComment) setForm(f => ({ ...f, comment: defaultComment }));
-  }, [defaultComment]);
+    if (open && defaultComment) setForm(f => ({ ...f, comment: defaultComment }));
+  }, [open, defaultComment]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,10 +50,8 @@ const ApplicationModal = ({ open, onOpenChange, defaultComment }: ApplicationMod
   const handleClose = (val: boolean) => {
     onOpenChange(val);
     if (!val) {
-      setTimeout(() => {
-        setSent(false);
-        setForm({ name: "", phone: "", email: "", city: "", comment: "" });
-      }, 300);
+      setSent(false);
+      setForm({ name: "", phone: "", email: "", city: "", comment: "" });
     }
   };
 
