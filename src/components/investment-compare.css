@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+  unicode-range: U+0000-024F,U+2000-206F,U+20A0-20CF;
+}
+@font-face {
+  font-family: Manrope;
+  src: url("../assets/fonts/manrope-cyrillic-wght-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 200 800;
+  unicode-range: U+0400-052F,U+20BD;
+}
+
+.investment { padding: clamp(32px, 5vw, 72px) 16px; background: #e6ebe7; color: #142d27; font-family: Manrope, sans-serif; }
+.investment-card { max-width: 1040px; margin: auto; overflow: hidden; background: white; border: 1px solid #d5dfd9; border-radius: 17px; }
+.investment-header { position: relative; isolation: isolate; background: #0d362c; color: white; padding: 35px 36px 32px; }
+.investment-header::before {
+  content: ""; position: absolute; inset: 0 0 0 45%; z-index: -1;
+  background: linear-gradient(90deg, #0d362c, rgb(13 54 44 / .5) 18%, transparent 55%), url("../assets/chlorella-farm-closeup.jpg") center / cover;
+}
+.investment-kicker { color: #c5e7bc; margin-bottom: 18px; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.investment-header h2 { font: 650 58px/1.04 Manrope, sans-serif; letter-spacing: -.052em; }
+.investment-header h2 span { white-space: nowrap; }
+.investment-intro { max-width: min(480px, 55%); margin-top: 17px; color: #dce8df; }
+.investment-content { padding: 22px 32px 26px; }
+.investment-picker { display: none; }
+.investment table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; letter-spacing: -.024em; font-variant-numeric: tabular-nums; }
+.investment :is(th, td) { padding: 12px; border-bottom: 1px solid #e3ebe5; text-align: left; }
+.investment th:first-child { padding-left: 0; width: 25%; font-weight: 550; }
+.investment thead th { padding-block: 14px; font-weight: 700; }
+.investment thead th:first-child { color: #5d6e65; font-weight: 500; }
+.investment :is(th, td):nth-child(2) { background: #edf5e9; color: #254c31; font-weight: 700; }
+.investment thead th:nth-child(2) { background: #dcecd6; border-radius: 8px 8px 0 0; }
+.investment-note { font-size: 13px; color: #59685f; margin: 18px 0; max-width: 600px; }
+.investment-link { display: inline-block; border-radius: 9px; background: #136447; color: white; padding: 13px 19px; text-align: center; font-weight: 650; font-size: 15px; }
+.investment-link:hover { background: #104c38; }
+.investment :is(select, a):focus-visible { outline: 3px solid #297854; outline-offset: 3px; }
+
+@media (max-width: 720px) {
+  .investment { padding-inline: clamp(6px, 2vw, 12px); }
+  .investment-header { padding: 25px 22px 24px; }
+  .investment-header::before { left: 60%; opacity: .45; background-position: 60% center; }
+  .investment-kicker { font-size: 13px; }
+  .investment-header h2 { font-size: clamp(36px, 10.8vw, 42px); }
+  .investment-intro { max-width: 295px; font-size: 14px; line-height: 1.45; }
+  .investment-content { padding: 16px clamp(10px, 4vw, 18px) 22px; }
+  .investment-picker { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: #43594c; font-size: 14px; }
+  .investment-picker select { min-height: 40px; padding: 6px; border: 1px solid #c7d5cb; border-radius: 7px; color: #243b2b; background-color: white; font: inherit; font-weight: 650; }
+  .investment table { font-size: 13px; line-height: 1.33; }
+  .investment :is(th, td) { padding: 10px 6px; height: 42px; }
+  .investment th:first-child { width: 38%; }
+  .investment [data-selected="false"] { display: none; }
+  .investment-note { font-size: 12px; margin: 15px 0; }
+  .investment-link { width: 100%; font-size: 14px; }
+}

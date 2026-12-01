@@ -1,113 +1,65 @@
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState } from "react";
+import "./investment-compare.css";
 
-const rows = [
-  { label: "Доходность годовая", deposit: "16–20%", realestate: "8–12%", stocks: "10–25%", chlorella: "120–180%", best: "chlorella" },
-  { label: "Срок окупаемости", deposit: "5+ лет", realestate: "12–18 лет", stocks: "5–10 лет", chlorella: "4–6 мес", best: "chlorella" },
-  { label: "Контроль над активом", deposit: "Низкий", realestate: "Средний", stocks: "Низкий", chlorella: "Полный", best: "chlorella" },
-  { label: "Инфляционная защита", deposit: "Нет", realestate: "Да", stocks: "Частично", chlorella: "Да", best: "chlorella" },
-  { label: "Порог входа", deposit: "от 100 тыс.", realestate: "от 8 млн", stocks: "от 50 тыс.", chlorella: "от 899 тыс.", best: "deposit" },
-  { label: "Ликвидность бизнеса", deposit: "—", realestate: "Высокая", stocks: "Высокая", chlorella: "Средняя", best: "realestate" },
-];
-
-const headers = [
-  { key: "deposit", label: "Депозит" },
+const alternatives = [
+  { key: "deposit", label: "Вклад" },
   { key: "realestate", label: "Недвижимость" },
   { key: "stocks", label: "Акции" },
-  { key: "chlorella", label: "Хлорелла", primary: true },
+] as const;
+
+const rows = [
+  { label: "Порог входа", chlorella: "от 899 тыс. ₽", deposit: "от 100 тыс. ₽", realestate: "от 8 млн ₽", stocks: "от 50 тыс. ₽" },
+  { label: "Годовая доходность", chlorella: "120–180 %", deposit: "16–20 %", realestate: "8–12 %", stocks: "10–25 %" },
+  { label: "Окупаемость", chlorella: "4–6 мес.", deposit: "5+ лет", realestate: "12–18 лет", stocks: "5–10 лет" },
+  { label: "Контроль над активом", chlorella: "Полный", deposit: "Низкий", realestate: "Средний", stocks: "Низкий" },
+  { label: "Защита от инфляции", chlorella: "Да", deposit: "Нет", realestate: "Да", stocks: "Частично" },
+  { label: "Ликвидность", chlorella: "Средняя", deposit: "—", realestate: "Высокая", stocks: "Высокая" },
 ];
 
-const InvestmentCompareSection = () => {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+export default function InvestmentCompareSection() {
+  const [selected, setSelected] = useState("deposit");
 
   return (
-    <section ref={ref} className="section-padding">
-      <div className="container mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <span className="text-sm font-semibold uppercase tracking-widest text-primary mb-4 block">
-            Сравнение инвестиций
-          </span>
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-            Куда выгоднее вложить 900 тыс. ₽?
-          </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
-            Объективное сравнение хлореллы с классическими инструментами инвестирования
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="rounded-2xl border border-border overflow-hidden bg-card"
-        >
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[700px]">
-              <thead>
-                <tr className="border-b border-border bg-secondary/50">
-                  <th className="text-left p-4 font-display text-sm font-semibold text-muted-foreground uppercase tracking-wider">Параметр</th>
-                  {headers.map((h) => (
-                    <th
-                      key={h.key}
-                      className={`text-center p-4 font-display text-sm font-bold uppercase tracking-wider ${
-                        h.primary ? "bg-primary/10 text-primary" : "text-foreground"
-                      }`}
-                    >
-                      {h.label}
-                    </th>
+    <section id="investment-comparison" aria-labelledby="investment-title" className="investment">
+      <div className="investment-card">
+        <header className="investment-header">
+          <p className="investment-kicker">Сравнение инвестиций</p>
+          <h2 id="investment-title">Куда вложить<br /><span>900 000 ₽?</span></h2>
+          <p className="investment-intro">Сравните производство хлореллы с вкладом, недвижимостью и акциями.</p>
+        </header>
+        <div className="investment-content">
+          <label className="investment-picker">
+            С чем сравнить хлореллу
+            <select value={selected} onChange={(event) => setSelected(event.target.value)}>
+              {alternatives.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+            </select>
+          </label>
+          <table aria-label="Сравнение инвестиций">
+            <thead>
+              <tr>
+                <th scope="col">Показатель</th>
+                <th scope="col">Хлорелла</th>
+                {alternatives.map(({ key, label }) => (
+                  <th key={key} scope="col" data-selected={selected === key}>{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.chlorella}</td>
+                  {alternatives.map(({ key }) => (
+                    <td key={key} data-selected={selected === key}>{row[key]}</td>
                   ))}
                 </tr>
-              </thead>
-              <tbody>
-                {rows.map((row, i) => (
-                  <tr key={row.label} className={`border-b border-border last:border-0 ${i % 2 === 1 ? "bg-secondary/20" : ""}`}>
-                    <td className="p-4 font-medium text-sm text-foreground">{row.label}</td>
-                    {headers.map((h) => {
-                      const value = row[h.key as keyof typeof row];
-                      const isBest = row.best === h.key;
-                      return (
-                        <td
-                          key={h.key}
-                          className={`text-center p-4 text-sm ${
-                            h.primary ? "bg-primary/5 font-bold text-primary" : "text-muted-foreground"
-                          } ${isBest && !h.primary ? "font-semibold text-foreground" : ""}`}
-                        >
-                          {value}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="text-center mt-8"
-        >
-          <a
-            href="#calculator"
-            className="inline-flex items-center justify-center px-8 py-4 rounded-xl gradient-emerald text-primary-foreground font-display font-bold uppercase tracking-wider hover:scale-105 transition-transform"
-          >
-            Получить персональный расчёт →
-          </a>
-          <p className="text-xs text-muted-foreground mt-6">
-            Данные приведены для сравнения. Доходность франшизы рассчитана на основе показателей действующих партнёров.
-          </p>
-        </motion.div>
+              ))}
+            </tbody>
+          </table>
+          <p className="investment-note">Доходность хлореллы рассчитана по модели франшизы. Фактический результат зависит от затрат и продаж.</p>
+          <a className="investment-link" href="#calculator">Рассчитать доход от хлореллы</a>
+        </div>
       </div>
     </section>
   );
-};
-
-export default InvestmentCompareSection;
+}
