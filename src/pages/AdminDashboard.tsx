@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { LogOut, Users, FileText, Eye, Trash2, Leaf, Clock, Phone, Mail, MapPin } from "lucide-react";
@@ -34,6 +34,10 @@ const statusLabels: Record<string, string> = {
 };
 
 const sourceLabels: Record<string, string> = {
+  callback: "Обратный звонок",
+  lead_magnet_pdf: "Запрос PDF",
+  lead_magnet_excel: "Финансовая модель",
+  webinar: "Онлайн-встреча",
   quiz: "Квиз",
   cta: "Форма заявки",
   lead_magnet: "Лид-магнит",
@@ -41,39 +45,46 @@ const sourceLabels: Record<string, string> = {
 };
 
 const AdminDashboard = () => {
-  const { user, isAdmin, loading, signOut } = useAuth();
+  const { isAdmin, loading, signOut } = useAuth();
   const navigate = useNavigate();
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loadingLeads, setLoadingLeads] = useState(true);
 
   useEffect(() => {
-    if (!loading && (!user || !isAdmin)) {
+    if (!loading && !isAdmin) {
       navigate("/admin/login");
     }
-  }, [user, isAdmin, loading, navigate]);
+  }, [isAdmin, loading, navigate]);
 
   useEffect(() => {
     if (isAdmin) fetchLeads();
   }, [isAdmin]);
 
   const fetchLeads = async () => {
-    const { data } = await supabase
-      .from("leads")
-      .select("*")
-      .order("created_at", { ascending: false });
-    setLeads((data as Lead[]) || []);
-    setLoadingLeads(false);
+    try {
+      const r = await fetch("/api/admin/leads");
+      if (r.status === 401) { navigate("/admin/login"); return; }
+      if (!r.ok) throw new Error();
+      setLeads(await r.json());
+    } catch { toast.error("Не удалось загрузить заявки"); }
+    finally { setLoadingLeads(false); }
   };
 
   const updateStatus = async (id: string, status: string) => {
-    await supabase.from("leads").update({ status }).eq("id", id);
-    fetchLeads();
+    try {
+      const r = await fetch("/api/admin/leads/" + id, {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({status})});
+      if (!r.ok) throw new Error();
+      await fetchLeads();
+    } catch { toast.error("Не удалось изменить статус"); }
   };
 
   const deleteLead = async (id: string) => {
     if (!confirm("Удалить заявку?")) return;
-    await supabase.from("leads").delete().eq("id", id);
-    fetchLeads();
+    try {
+      const r = await fetch("/api/admin/leads/" + id, {method:"DELETE"});
+      if (!r.ok) throw new Error();
+      await fetchLeads();
+    } catch { toast.error("Не удалось удалить заявку"); }
   };
 
   if (loading) {

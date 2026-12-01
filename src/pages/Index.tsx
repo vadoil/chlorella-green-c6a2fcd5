@@ -1,5 +1,4 @@
 import SEO from "@/components/SEO";
-import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ProblemSection from "@/components/ProblemSection";
 import CompanyStatsSection from "@/components/CompanyStatsSection";
@@ -32,7 +31,6 @@ const Index = () => (
       path="/"
       keywords="франшиза хлореллы, производство хлореллы, живая хлорелла, биореактор, франшиза АПК, биотехнология, хлорелла для животноводства, хлорелла для рыбоводства, хлорелла купить"
     />
-    <Navbar />
     <HeroSection />
     <div id="problem"><ProblemSection /></div>
     <CompanyStatsSection />
@@ -47,7 +45,7 @@ const Index = () => (
     <div id="calculator"><CalculatorSection /></div>
     <ScenariosSection />
     <div id="quiz"><QuizSection /></div>
-    <div id="package"><PackageSection /></div>
+    <div id="package-details"><PackageSection /></div>
     <div id="steps"><TimelineSection /></div>
     <FranchiseeTestimonialsSection />
     <GuaranteesSection />
@@ -55,7 +53,7 @@ const Index = () => (
     <div id="blog"><BlogPreviewSection /></div>
     <LeadMagnetSection />
     <CtaSection />
-    <Footer />
+    <div id="contacts"><Footer /></div>
   </div>
 );
 

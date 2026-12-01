@@ -1,0 +1,19 @@
+[Unit]
+Description=Chlorella Green enquiries
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=chlorella-leads
+StateDirectoryMode=0700
+EnvironmentFile=/etc/chlorella-leads/admin.env
+ExecStart=/usr/local/bin/node /opt/chlorella-leads/leads.mjs
+Restart=on-failure
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

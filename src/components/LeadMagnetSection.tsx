@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { FileDown, FileSpreadsheet, Video, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { supabase } from "@/integrations/supabase/client";
+import { submitLead } from "@/lib/leads";
 import { toast } from "sonner";
 import { honeypotProps } from "@/lib/formGuard";
 
@@ -35,17 +35,16 @@ const LeadMagnetSection = () => {
   const [submitted, setSubmitted] = useState<number | null>(null);
   const [email, setEmail] = useState("");
   const [hp, setHp] = useState("");
-  const mountedAt = useRef(Date.now());
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (index: number) => {
     if (!email) return;
-    if (hp.trim() || Date.now() - mountedAt.current < 2000) {
+    if (hp.trim()) {
       setSubmitted(index);
       return;
     }
     setLoading(true);
-    const { error } = await supabase.from("leads").insert({
+    const { error } = await submitLead({
       email,
       source: magnets[index].source,
       comment: magnets[index].title,
@@ -86,7 +85,7 @@ const LeadMagnetSection = () => {
               {submitted === i ? (
                 <div className="flex items-center gap-2 text-primary font-medium text-sm">
                   <CheckCircle className="h-5 w-5" />
-                  Отправлено! Проверьте почту.
+                  Заявка на материалы принята.
                 </div>
               ) : (
                 <div className="flex gap-2 relative">
